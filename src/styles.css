@@ -22,9 +22,9 @@
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-xl: calc(var(--radius) + 2px);
+  --radius-2xl: calc(var(--radius) + 4px);
+  --radius-3xl: calc(var(--radius) + 6px);
   --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -57,8 +57,8 @@
   --color-client-soft: var(--client-soft);
   --color-success: var(--success);
   --color-warning: var(--warning);
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -67,35 +67,44 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  /* Signed-in app tokens (see "App design tokens" below); the marketing pages do not use these. */
+  --color-app-canvas: var(--app-canvas);
+  --color-app-surface: var(--app-surface);
+  --color-app-line: var(--app-line);
+  --color-app-ink: var(--app-ink);
+  --color-app-muted: var(--app-muted);
+  --color-app-accent: var(--app-accent);
+  --color-app-accent-soft: var(--app-accent-soft);
+  --color-app-accent-ink: var(--app-accent-ink);
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: #FDF9EE;
-  --foreground: oklch(0.22 0.03 250);
-  --provider: oklch(0.52 0.11 195);
-  --provider-soft: oklch(0.93 0.04 195);
-  --client: oklch(0.68 0.15 55);
-  --client-soft: oklch(0.94 0.05 70);
-  --success: oklch(0.58 0.13 150);
-  --warning: oklch(0.75 0.14 80);
+  --radius: 0.5rem;
+  --background: oklch(1 0 0); /* white */
+  --foreground: oklch(0.321 0 89.9); /* #333333 */
+  --provider: oklch(0.631 0.183 279.4); /* #7677f4: provider copy */
+  --provider-soft: oklch(0.962 0.017 286.1); /* #f1f1fe */
+  --client: oklch(0.348 0.134 276.9); /* #2c2c7d: client copy */
+  --client-soft: oklch(0.95 0.018 280);
+  --success: oklch(0.661 0.177 150); /* #15af53 */
+  --warning: oklch(0.88 0.17 98); /* highlighter */
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.321 0 89.9);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.22 0.03 250);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.94 0.015 85);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.321 0 89.9);
+  --primary: oklch(0.631 0.183 279.4); /* #7677f4 */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.962 0.017 286.1);
+  --secondary-foreground: oklch(0.321 0 89.9);
+  --muted: oklch(0.97 0.012 286.2); /* #f4f4fd */
+  --muted-foreground: oklch(0.51 0 89.9); /* #666666 */
+  --accent: oklch(0.962 0.017 286.1); /* #f1f1fe: hover / highlight */
+  --accent-foreground: oklch(0.348 0.134 276.9);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.88 0.02 85);
+  --border: oklch(0.929 0.013 255.5); /* #e2e8f0 */
   --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --ring: oklch(0.631 0.183 279.4);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -109,6 +118,29 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+
+  /* App design tokens: calm neutral surfaces, one accent, readable type, 8px rhythm. */
+  --app-canvas: oklch(0.985 0.003 265); /* page-level wash behind cards and rails */
+  --app-surface: oklch(1 0 0); /* cards, panels, editors */
+  --app-line: oklch(0.915 0.006 265); /* hairline borders and dividers */
+  --app-ink: oklch(0.27 0.01 265); /* body text, ~13:1 on white */
+  --app-muted: oklch(0.49 0.01 265); /* secondary text, ~6.5:1 on white */
+  --app-accent: oklch(0.52 0.19 277); /* the one accent: links, active tab, primary action (~6:1 with white text) */
+  --app-accent-soft: oklch(0.955 0.025 277); /* tint behind the active item */
+  --app-accent-ink: oklch(0.4 0.17 277); /* accent text on the soft tint */
+  /* 8px spacing scale: 8, 16, 24, 32, 48, 64 */
+  --app-space-1: 0.5rem;
+  --app-space-2: 1rem;
+  --app-space-3: 1.5rem;
+  --app-space-4: 2rem;
+  --app-space-6: 3rem;
+  --app-space-8: 4rem;
+  /* Type scale: 14px secondary, 16px body, then headings */
+  --app-text-sm: 0.875rem;
+  --app-text-base: 1rem;
+  --app-text-lg: 1.125rem;
+  --app-text-xl: 1.375rem;
+  --app-text-2xl: 1.75rem;
 }
 
 .dark {
@@ -144,6 +176,14 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+  --app-canvas: oklch(0.16 0.02 265);
+  --app-surface: oklch(0.208 0.02 265);
+  --app-line: oklch(1 0 0 / 12%);
+  --app-ink: oklch(0.96 0.005 265);
+  --app-muted: oklch(0.72 0.02 265);
+  --app-accent: oklch(0.72 0.14 277);
+  --app-accent-soft: oklch(0.3 0.05 277);
+  --app-accent-ink: oklch(0.86 0.08 277);
 }
 
 @layer base {
@@ -221,4 +261,191 @@
     position: absolute;
     inset: -17px -9px;
   }
+}
+
+/* ───────── Design system: "two copies of one signed record" ───────── */
+
+html {
+  font-family: var(--font-sans);
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+}
+
+/* Documents and titles are set like a printed agreement; the interface stays plain. */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 600 !important;
+  letter-spacing: -0.012em;
+  font-optical-sizing: auto;
+}
+
+/* Labels read as sentences, not shouted, tracked capitals. */
+.uppercase {
+  text-transform: none !important;
+}
+.tracking-wider,
+.tracking-widest,
+.tracking-wide {
+  letter-spacing: 0 !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--provider);
+  outline-offset: 2px;
+}
+
+/* Highlighter: marks whatever needs the reader's attention. */
+.highlight {
+  background: linear-gradient(transparent 52%, var(--warning) 52% 92%, transparent 92%);
+  padding: 0 0.15em;
+}
+
+/* The single orchestrated moment: a signature lands like an ink stamp. */
+@keyframes ink-stamp {
+  0% { opacity: 0; transform: rotate(-7deg) scale(1.4); }
+  55% { opacity: 1; transform: rotate(-3deg) scale(0.95); }
+  100% { opacity: 1; transform: rotate(-3deg) scale(1); }
+}
+.ink-stamp {
+  animation: ink-stamp 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: var(--stamp-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The home-page hero keeps its original look (cream, Bricolage Grotesque + Manrope, tracked capitals),
+   independent of the app-wide design system above. */
+.legacy-hero {
+  background-color: var(--background);
+  font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.legacy-hero .font-display {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em;
+}
+.legacy-hero .uppercase {
+  text-transform: uppercase !important;
+}
+.legacy-hero .tracking-wider {
+  letter-spacing: 0.05em !important;
+}
+
+/* Hero people float gently; the agreement card stays still. */
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-float { animation: hero-float 6s ease-in-out infinite; }
+  .hero-float-b { animation-delay: -3s; }
+}
+
+/* ───────── App design tokens: the signed-in workspace (.app-shell) ─────────
+   Everything below is scoped to .app-shell, so the marketing pages are unaffected. */
+.app-shell {
+  color: var(--app-ink);
+  font-size: var(--app-text-base);
+  line-height: 1.5;
+  /*
+   * Older components inside the workspace (agreement panels, change requests, shadcn buttons) are written with the
+   * marketing tokens (bg-primary, border-border, text-muted-foreground ...). Re-pointing those tokens here, for this
+   * subtree only, gives them the app's accent, hairlines and AA-contrast text without touching each component.
+   */
+  --primary: var(--app-accent);
+  --primary-foreground: oklch(1 0 0);
+  --ring: var(--app-accent);
+  --border: var(--app-line);
+  --input: var(--app-line);
+  --foreground: var(--app-ink);
+  --muted-foreground: var(--app-muted);
+  --card: var(--app-surface);
+  --card-foreground: var(--app-ink);
+  --background: var(--app-surface);
+  --muted: var(--app-canvas);
+  --accent: var(--app-accent-soft);
+  --accent-foreground: var(--app-accent-ink);
+}
+.app-shell .app-text-sm {
+  font-size: var(--app-text-sm);
+  line-height: 1.45;
+}
+.app-shell .app-muted {
+  color: var(--app-muted);
+}
+.app-shell .app-h1 {
+  font-size: var(--app-text-xl);
+  line-height: 1.2;
+}
+@media (min-width: 640px) {
+  .app-shell .app-h1 {
+    font-size: var(--app-text-2xl);
+  }
+}
+.app-shell .app-h2 {
+  font-size: var(--app-text-xl);
+  line-height: 1.25;
+  font-weight: 600;
+}
+.app-shell .app-h3 {
+  font-size: var(--app-text-lg);
+  line-height: 1.3;
+  font-weight: 600;
+}
+.app-shell .app-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+  border-radius: var(--radius);
+  padding: var(--app-space-2);
+}
+@media (min-width: 640px) {
+  .app-shell .app-card {
+    padding: var(--app-space-3);
+  }
+}
+/* Form controls follow the page font (the browser default shows through on <select>). */
+.app-shell :where(input, select, textarea, button) {
+  font-family: inherit;
+}
+/* Horizontally scrolling tab bar: no scrollbar track, the edge of the next tab hints that it scrolls. */
+.app-shell .app-tabs {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.app-shell .app-tabs::-webkit-scrollbar {
+  display: none;
+}
+/* Loading placeholders: calm pulse, still under reduced motion. */
+.app-shell .app-skeleton {
+  background: var(--app-line);
+  border-radius: calc(var(--radius) - 2px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-shell .app-skeleton {
+    animation: app-pulse 1.6s ease-in-out infinite;
+  }
+}
+@keyframes app-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.app-shell .app-rail {
+  background: var(--app-canvas);
+  border: 1px solid var(--app-line);
+  border-radius: var(--radius);
+}
+/* A focus ring that is visible on every surface: accent outline plus a soft halo. */
+.app-shell :focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--app-accent) 22%, transparent);
 }

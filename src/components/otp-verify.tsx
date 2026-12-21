@@ -76,7 +76,7 @@ export function OtpVerify({
           maxLength={6}
           placeholder="000000"
           aria-label="6-digit verification code"
-          className="w-full rounded-xl border border-border bg-background px-3.5 py-3 text-center font-mono text-2xl tracking-[0.5em] outline-none transition focus:border-foreground focus:ring-1 focus:ring-foreground"
+          className="w-full rounded-xl border border-border bg-background px-3.5 py-3 text-center font-mono text-2xl tracking-[0.5em] outline-none transition focus:border-primary focus:ring-1 focus:ring-foreground"
         />
 
         {info && (
@@ -99,7 +99,7 @@ export function OtpVerify({
         <button
           type="submit"
           disabled={loading || otp.length !== 6}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-base font-black text-background transition hover:opacity-90 disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-app-accent px-6 py-3.5 text-base font-black text-white transition hover:opacity-90 disabled:opacity-60"
         >
           {loading && <Loader2 className="h-5 w-5 animate-spin" />}
           Verify &amp; continue
@@ -111,7 +111,7 @@ export function OtpVerify({
           <button
             type="button"
             onClick={onBack}
-            className="font-semibold text-muted-foreground hover:text-foreground"
+            className="font-semibold text-muted-foreground hover:text-primary"
           >
             Back
           </button>

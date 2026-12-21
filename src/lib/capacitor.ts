@@ -10,7 +10,7 @@ export function useCapacitorInit() {
 
     // 1. Configure Status Bar
     StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
-    StatusBar.setBackgroundColor({ color: "#FDF9EE" }).catch(() => {});
+    StatusBar.setBackgroundColor({ color: "#F3F4F0" }).catch(() => {});
 
     // 2. Hide Splash Screen after React hydrates
     SplashScreen.hide().catch(() => {});

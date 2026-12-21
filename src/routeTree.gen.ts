@@ -11,16 +11,33 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ClientRouteImport } from './routes/client'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProviderRouteImport } from './routes/provider'
-import { Route as StartRouteImport } from './routes/start'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AgreementIdRouteImport } from './routes/agreement.$id'
+import { Route as AgreementsAddRouteImport } from './routes/agreements.add'
 import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
 import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
 import { Route as AuthSigninRouteImport } from './routes/auth/signin'
 import { Route as AuthSignupRouteImport } from './routes/auth/signup'
 import { Route as ClientProvidersRouteImport } from './routes/client_.providers'
-import { Route as ProviderClientsRouteImport } from './routes/provider_.clients'
+import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
+import { Route as ProjectsIdRouteImport } from './routes/projects.$id'
+import { Route as ProjectsNewRouteImport } from './routes/projects.new'
 import { Route as ProviderNewRouteImport } from './routes/provider_.new'
+import { Route as AgreementsIdEditRouteImport } from './routes/agreements.$id.edit'
+import { Route as AgreementsIdViewRouteImport } from './routes/agreements.$id.view'
+import { Route as ProjectsIdIndexRouteImport } from './routes/projects.$id.index'
+import { Route as ProjectsIdAgreementRouteImport } from './routes/projects.$id.agreement'
+import { Route as ProjectsIdChangesRouteImport } from './routes/projects.$id.changes'
+import { Route as ProjectsIdChatRouteImport } from './routes/projects.$id.chat'
+import { Route as ProjectsIdCommercialsRouteImport } from './routes/projects.$id.commercials'
+import { Route as ProjectsIdDocumentsRouteImport } from './routes/projects.$id.documents'
+import { Route as ProjectsIdPaymentsRouteImport } from './routes/projects.$id.payments'
+import { Route as ProjectsIdScopeRouteImport } from './routes/projects.$id.scope'
+import { Route as ProjectsIdTeamRouteImport } from './routes/projects.$id.team'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -32,19 +49,39 @@ const ClientRoute = ClientRouteImport.update({
   path: '/client',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProviderRoute = ProviderRouteImport.update({
   id: '/provider',
   path: '/provider',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StartRoute = StartRouteImport.update({
-  id: '/start',
-  path: '/start',
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AgreementIdRoute = AgreementIdRouteImport.update({
   id: '/agreement/$id',
   path: '/agreement/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgreementsAddRoute = AgreementsAddRouteImport.update({
+  id: '/agreements/add',
+  path: '/agreements/add',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
@@ -72,9 +109,19 @@ const ClientProvidersRoute = ClientProvidersRouteImport.update({
   path: '/client/providers',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProviderClientsRoute = ProviderClientsRouteImport.update({
-  id: '/provider_/clients',
-  path: '/provider/clients',
+const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsIdRoute = ProjectsIdRouteImport.update({
+  id: '/projects/$id',
+  path: '/projects/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsNewRoute = ProjectsNewRouteImport.update({
+  id: '/projects/new',
+  path: '/projects/new',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProviderNewRoute = ProviderNewRouteImport.update({
@@ -82,108 +129,271 @@ const ProviderNewRoute = ProviderNewRouteImport.update({
   path: '/provider/new',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgreementsIdEditRoute = AgreementsIdEditRouteImport.update({
+  id: '/agreements/$id/edit',
+  path: '/agreements/$id/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgreementsIdViewRoute = AgreementsIdViewRouteImport.update({
+  id: '/agreements/$id/view',
+  path: '/agreements/$id/view',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsIdIndexRoute = ProjectsIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProjectsIdRoute,
+} as any)
+const ProjectsIdAgreementRoute = ProjectsIdAgreementRouteImport.update({
+  id: '/agreement',
+  path: '/agreement',
+  getParentRoute: () => ProjectsIdRoute,
+} as any)
+const ProjectsIdChangesRoute = ProjectsIdChangesRouteImport.update({
+  id: '/changes',
+  path: '/changes',
+  getParentRoute: () => ProjectsIdRoute,
+} as any)
+const ProjectsIdChatRoute = ProjectsIdChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => ProjectsIdRoute,
+} as any)
+const ProjectsIdCommercialsRoute = ProjectsIdCommercialsRouteImport.update({
+  id: '/commercials',
+  path: '/commercials',
+  getParentRoute: () => ProjectsIdRoute,
+} as any)
+const ProjectsIdDocumentsRoute = ProjectsIdDocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => ProjectsIdRoute,
+} as any)
+const ProjectsIdPaymentsRoute = ProjectsIdPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => ProjectsIdRoute,
+} as any)
+const ProjectsIdScopeRoute = ProjectsIdScopeRouteImport.update({
+  id: '/scope',
+  path: '/scope',
+  getParentRoute: () => ProjectsIdRoute,
+} as any)
+const ProjectsIdTeamRoute = ProjectsIdTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => ProjectsIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/client': typeof ClientRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/privacy': typeof PrivacyRoute
   '/provider': typeof ProviderRoute
-  '/start': typeof StartRoute
+  '/terms': typeof TermsRoute
   '/agreement/$id': typeof AgreementIdRoute
+  '/agreements/add': typeof AgreementsAddRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/signin': typeof AuthSigninRoute
   '/auth/signup': typeof AuthSignupRoute
   '/client/providers': typeof ClientProvidersRoute
-  '/provider/clients': typeof ProviderClientsRoute
+  '/projects/$id': typeof ProjectsIdRouteWithChildren
+  '/projects/new': typeof ProjectsNewRoute
   '/provider/new': typeof ProviderNewRoute
+  '/projects/': typeof ProjectsIndexRoute
+  '/agreements/$id/edit': typeof AgreementsIdEditRoute
+  '/agreements/$id/view': typeof AgreementsIdViewRoute
+  '/projects/$id/agreement': typeof ProjectsIdAgreementRoute
+  '/projects/$id/changes': typeof ProjectsIdChangesRoute
+  '/projects/$id/chat': typeof ProjectsIdChatRoute
+  '/projects/$id/commercials': typeof ProjectsIdCommercialsRoute
+  '/projects/$id/documents': typeof ProjectsIdDocumentsRoute
+  '/projects/$id/payments': typeof ProjectsIdPaymentsRoute
+  '/projects/$id/scope': typeof ProjectsIdScopeRoute
+  '/projects/$id/team': typeof ProjectsIdTeamRoute
+  '/projects/$id/': typeof ProjectsIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/client': typeof ClientRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/privacy': typeof PrivacyRoute
   '/provider': typeof ProviderRoute
-  '/start': typeof StartRoute
+  '/terms': typeof TermsRoute
   '/agreement/$id': typeof AgreementIdRoute
+  '/agreements/add': typeof AgreementsAddRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/signin': typeof AuthSigninRoute
   '/auth/signup': typeof AuthSignupRoute
   '/client/providers': typeof ClientProvidersRoute
-  '/provider/clients': typeof ProviderClientsRoute
+  '/projects/new': typeof ProjectsNewRoute
   '/provider/new': typeof ProviderNewRoute
+  '/projects': typeof ProjectsIndexRoute
+  '/agreements/$id/edit': typeof AgreementsIdEditRoute
+  '/agreements/$id/view': typeof AgreementsIdViewRoute
+  '/projects/$id/agreement': typeof ProjectsIdAgreementRoute
+  '/projects/$id/changes': typeof ProjectsIdChangesRoute
+  '/projects/$id/chat': typeof ProjectsIdChatRoute
+  '/projects/$id/commercials': typeof ProjectsIdCommercialsRoute
+  '/projects/$id/documents': typeof ProjectsIdDocumentsRoute
+  '/projects/$id/payments': typeof ProjectsIdPaymentsRoute
+  '/projects/$id/scope': typeof ProjectsIdScopeRoute
+  '/projects/$id/team': typeof ProjectsIdTeamRoute
+  '/projects/$id': typeof ProjectsIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/client': typeof ClientRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/privacy': typeof PrivacyRoute
   '/provider': typeof ProviderRoute
-  '/start': typeof StartRoute
+  '/terms': typeof TermsRoute
   '/agreement/$id': typeof AgreementIdRoute
+  '/agreements/add': typeof AgreementsAddRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/signin': typeof AuthSigninRoute
   '/auth/signup': typeof AuthSignupRoute
   '/client_/providers': typeof ClientProvidersRoute
-  '/provider_/clients': typeof ProviderClientsRoute
+  '/projects/$id': typeof ProjectsIdRouteWithChildren
+  '/projects/new': typeof ProjectsNewRoute
   '/provider_/new': typeof ProviderNewRoute
+  '/projects/': typeof ProjectsIndexRoute
+  '/agreements/$id/edit': typeof AgreementsIdEditRoute
+  '/agreements/$id/view': typeof AgreementsIdViewRoute
+  '/projects/$id/agreement': typeof ProjectsIdAgreementRoute
+  '/projects/$id/changes': typeof ProjectsIdChangesRoute
+  '/projects/$id/chat': typeof ProjectsIdChatRoute
+  '/projects/$id/commercials': typeof ProjectsIdCommercialsRoute
+  '/projects/$id/documents': typeof ProjectsIdDocumentsRoute
+  '/projects/$id/payments': typeof ProjectsIdPaymentsRoute
+  '/projects/$id/scope': typeof ProjectsIdScopeRoute
+  '/projects/$id/team': typeof ProjectsIdTeamRoute
+  '/projects/$id/': typeof ProjectsIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/client'
+    | '/contact'
+    | '/faq'
+    | '/privacy'
     | '/provider'
-    | '/start'
+    | '/terms'
     | '/agreement/$id'
+    | '/agreements/add'
     | '/auth/forgot-password'
     | '/auth/reset-password'
     | '/auth/signin'
     | '/auth/signup'
     | '/client/providers'
-    | '/provider/clients'
+    | '/projects/$id'
+    | '/projects/new'
     | '/provider/new'
+    | '/projects/'
+    | '/agreements/$id/edit'
+    | '/agreements/$id/view'
+    | '/projects/$id/agreement'
+    | '/projects/$id/changes'
+    | '/projects/$id/chat'
+    | '/projects/$id/commercials'
+    | '/projects/$id/documents'
+    | '/projects/$id/payments'
+    | '/projects/$id/scope'
+    | '/projects/$id/team'
+    | '/projects/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/client'
+    | '/contact'
+    | '/faq'
+    | '/privacy'
     | '/provider'
-    | '/start'
+    | '/terms'
     | '/agreement/$id'
+    | '/agreements/add'
     | '/auth/forgot-password'
     | '/auth/reset-password'
     | '/auth/signin'
     | '/auth/signup'
     | '/client/providers'
-    | '/provider/clients'
+    | '/projects/new'
     | '/provider/new'
+    | '/projects'
+    | '/agreements/$id/edit'
+    | '/agreements/$id/view'
+    | '/projects/$id/agreement'
+    | '/projects/$id/changes'
+    | '/projects/$id/chat'
+    | '/projects/$id/commercials'
+    | '/projects/$id/documents'
+    | '/projects/$id/payments'
+    | '/projects/$id/scope'
+    | '/projects/$id/team'
+    | '/projects/$id'
   id:
     | '__root__'
     | '/'
     | '/client'
+    | '/contact'
+    | '/faq'
+    | '/privacy'
     | '/provider'
-    | '/start'
+    | '/terms'
     | '/agreement/$id'
+    | '/agreements/add'
     | '/auth/forgot-password'
     | '/auth/reset-password'
     | '/auth/signin'
     | '/auth/signup'
     | '/client_/providers'
-    | '/provider_/clients'
+    | '/projects/$id'
+    | '/projects/new'
     | '/provider_/new'
+    | '/projects/'
+    | '/agreements/$id/edit'
+    | '/agreements/$id/view'
+    | '/projects/$id/agreement'
+    | '/projects/$id/changes'
+    | '/projects/$id/chat'
+    | '/projects/$id/commercials'
+    | '/projects/$id/documents'
+    | '/projects/$id/payments'
+    | '/projects/$id/scope'
+    | '/projects/$id/team'
+    | '/projects/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ClientRoute: typeof ClientRoute
+  ContactRoute: typeof ContactRoute
+  FaqRoute: typeof FaqRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProviderRoute: typeof ProviderRoute
-  StartRoute: typeof StartRoute
+  TermsRoute: typeof TermsRoute
   AgreementIdRoute: typeof AgreementIdRoute
+  AgreementsAddRoute: typeof AgreementsAddRoute
   AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   AuthSigninRoute: typeof AuthSigninRoute
   AuthSignupRoute: typeof AuthSignupRoute
   ClientProvidersRoute: typeof ClientProvidersRoute
-  ProviderClientsRoute: typeof ProviderClientsRoute
+  ProjectsIdRoute: typeof ProjectsIdRouteWithChildren
+  ProjectsNewRoute: typeof ProjectsNewRoute
   ProviderNewRoute: typeof ProviderNewRoute
+  ProjectsIndexRoute: typeof ProjectsIndexRoute
+  AgreementsIdEditRoute: typeof AgreementsIdEditRoute
+  AgreementsIdViewRoute: typeof AgreementsIdViewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -202,6 +412,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClientRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/provider': {
       id: '/provider'
       path: '/provider'
@@ -209,11 +440,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProviderRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/start': {
-      id: '/start'
-      path: '/start'
-      fullPath: '/start'
-      preLoaderRoute: typeof StartRouteImport
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/agreement/$id': {
@@ -221,6 +452,13 @@ declare module '@tanstack/react-router' {
       path: '/agreement/$id'
       fullPath: '/agreement/$id'
       preLoaderRoute: typeof AgreementIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agreements/add': {
+      id: '/agreements/add'
+      path: '/agreements/add'
+      fullPath: '/agreements/add'
+      preLoaderRoute: typeof AgreementsAddRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/forgot-password': {
@@ -258,11 +496,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClientProvidersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/provider_/clients': {
-      id: '/provider_/clients'
-      path: '/provider/clients'
-      fullPath: '/provider/clients'
-      preLoaderRoute: typeof ProviderClientsRouteImport
+    '/projects/': {
+      id: '/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof ProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$id': {
+      id: '/projects/$id'
+      path: '/projects/$id'
+      fullPath: '/projects/$id'
+      preLoaderRoute: typeof ProjectsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/new': {
+      id: '/projects/new'
+      path: '/projects/new'
+      fullPath: '/projects/new'
+      preLoaderRoute: typeof ProjectsNewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/provider_/new': {
@@ -272,22 +524,135 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProviderNewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agreements/$id/edit': {
+      id: '/agreements/$id/edit'
+      path: '/agreements/$id/edit'
+      fullPath: '/agreements/$id/edit'
+      preLoaderRoute: typeof AgreementsIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agreements/$id/view': {
+      id: '/agreements/$id/view'
+      path: '/agreements/$id/view'
+      fullPath: '/agreements/$id/view'
+      preLoaderRoute: typeof AgreementsIdViewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$id/': {
+      id: '/projects/$id/'
+      path: '/'
+      fullPath: '/projects/$id/'
+      preLoaderRoute: typeof ProjectsIdIndexRouteImport
+      parentRoute: typeof ProjectsIdRoute
+    }
+    '/projects/$id/agreement': {
+      id: '/projects/$id/agreement'
+      path: '/agreement'
+      fullPath: '/projects/$id/agreement'
+      preLoaderRoute: typeof ProjectsIdAgreementRouteImport
+      parentRoute: typeof ProjectsIdRoute
+    }
+    '/projects/$id/changes': {
+      id: '/projects/$id/changes'
+      path: '/changes'
+      fullPath: '/projects/$id/changes'
+      preLoaderRoute: typeof ProjectsIdChangesRouteImport
+      parentRoute: typeof ProjectsIdRoute
+    }
+    '/projects/$id/chat': {
+      id: '/projects/$id/chat'
+      path: '/chat'
+      fullPath: '/projects/$id/chat'
+      preLoaderRoute: typeof ProjectsIdChatRouteImport
+      parentRoute: typeof ProjectsIdRoute
+    }
+    '/projects/$id/commercials': {
+      id: '/projects/$id/commercials'
+      path: '/commercials'
+      fullPath: '/projects/$id/commercials'
+      preLoaderRoute: typeof ProjectsIdCommercialsRouteImport
+      parentRoute: typeof ProjectsIdRoute
+    }
+    '/projects/$id/documents': {
+      id: '/projects/$id/documents'
+      path: '/documents'
+      fullPath: '/projects/$id/documents'
+      preLoaderRoute: typeof ProjectsIdDocumentsRouteImport
+      parentRoute: typeof ProjectsIdRoute
+    }
+    '/projects/$id/payments': {
+      id: '/projects/$id/payments'
+      path: '/payments'
+      fullPath: '/projects/$id/payments'
+      preLoaderRoute: typeof ProjectsIdPaymentsRouteImport
+      parentRoute: typeof ProjectsIdRoute
+    }
+    '/projects/$id/scope': {
+      id: '/projects/$id/scope'
+      path: '/scope'
+      fullPath: '/projects/$id/scope'
+      preLoaderRoute: typeof ProjectsIdScopeRouteImport
+      parentRoute: typeof ProjectsIdRoute
+    }
+    '/projects/$id/team': {
+      id: '/projects/$id/team'
+      path: '/team'
+      fullPath: '/projects/$id/team'
+      preLoaderRoute: typeof ProjectsIdTeamRouteImport
+      parentRoute: typeof ProjectsIdRoute
+    }
   }
 }
+
+interface ProjectsIdRouteChildren {
+  ProjectsIdAgreementRoute: typeof ProjectsIdAgreementRoute
+  ProjectsIdChangesRoute: typeof ProjectsIdChangesRoute
+  ProjectsIdChatRoute: typeof ProjectsIdChatRoute
+  ProjectsIdCommercialsRoute: typeof ProjectsIdCommercialsRoute
+  ProjectsIdDocumentsRoute: typeof ProjectsIdDocumentsRoute
+  ProjectsIdPaymentsRoute: typeof ProjectsIdPaymentsRoute
+  ProjectsIdScopeRoute: typeof ProjectsIdScopeRoute
+  ProjectsIdTeamRoute: typeof ProjectsIdTeamRoute
+  ProjectsIdIndexRoute: typeof ProjectsIdIndexRoute
+}
+
+const ProjectsIdRouteChildren: ProjectsIdRouteChildren = {
+  ProjectsIdAgreementRoute: ProjectsIdAgreementRoute,
+  ProjectsIdChangesRoute: ProjectsIdChangesRoute,
+  ProjectsIdChatRoute: ProjectsIdChatRoute,
+  ProjectsIdCommercialsRoute: ProjectsIdCommercialsRoute,
+  ProjectsIdDocumentsRoute: ProjectsIdDocumentsRoute,
+  ProjectsIdPaymentsRoute: ProjectsIdPaymentsRoute,
+  ProjectsIdScopeRoute: ProjectsIdScopeRoute,
+  ProjectsIdTeamRoute: ProjectsIdTeamRoute,
+  ProjectsIdIndexRoute: ProjectsIdIndexRoute,
+}
+
+const ProjectsIdRouteWithChildren = ProjectsIdRoute._addFileChildren(
+  ProjectsIdRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ClientRoute: ClientRoute,
+  ContactRoute: ContactRoute,
+  FaqRoute: FaqRoute,
+  PrivacyRoute: PrivacyRoute,
   ProviderRoute: ProviderRoute,
-  StartRoute: StartRoute,
+  TermsRoute: TermsRoute,
   AgreementIdRoute: AgreementIdRoute,
+  AgreementsAddRoute: AgreementsAddRoute,
   AuthForgotPasswordRoute: AuthForgotPasswordRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   AuthSigninRoute: AuthSigninRoute,
   AuthSignupRoute: AuthSignupRoute,
   ClientProvidersRoute: ClientProvidersRoute,
-  ProviderClientsRoute: ProviderClientsRoute,
+  ProjectsIdRoute: ProjectsIdRouteWithChildren,
+  ProjectsNewRoute: ProjectsNewRoute,
   ProviderNewRoute: ProviderNewRoute,
+  ProjectsIndexRoute: ProjectsIndexRoute,
+  AgreementsIdEditRoute: AgreementsIdEditRoute,
+  AgreementsIdViewRoute: AgreementsIdViewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

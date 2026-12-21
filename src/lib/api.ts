@@ -30,15 +30,6 @@ export type SignupPayload = {
   company?: string | undefined;
 };
 
-export type AddClientPayload = {
-  email: string;
-  firstName: string;
-  lastName: string;
-  phone?: string | undefined;
-  company?: string | undefined;
-  sendEmail?: boolean;
-};
-
 export type PresignPayload = {
   filename: string;
   mimeType: string;
@@ -90,10 +81,13 @@ export function clearSession(): void {
 export class ApiClientError extends Error {
   status: number;
   code: string;
-  constructor(status: number, code: string, message: string) {
+  /** The parsed response body, for callers that need more than the message (e.g. the current scope on a 409). */
+  body: unknown;
+  constructor(status: number, code: string, message: string, body?: unknown) {
     super(message);
     this.status = status;
     this.code = code;
+    this.body = body;
   }
 }
 
@@ -124,6 +118,25 @@ async function tryRefresh(): Promise<boolean> {
     })();
   }
   return refreshPromise;
+}
+
+/** Seconds until a JWT expires (negative if it already has); 0 if it can't be read. */
+function secondsLeft(token: string): number {
+  try {
+    const payload = JSON.parse(
+      atob(token.split(".")[1]!.replace(/-/g, "+").replace(/_/g, "/")),
+    ) as { exp?: number };
+    return payload.exp ? payload.exp - Date.now() / 1000 : 0;
+  } catch {
+    return 0;
+  }
+}
+
+/** An access token that stays valid for at least the next 30s, refreshing it first if needed (null = signed out). */
+export async function freshAccessToken(): Promise<string | null> {
+  const token = getAccessToken();
+  if (token && secondsLeft(token) > 30) return token;
+  return (await tryRefresh()) ? getAccessToken() : null;
 }
 
 export async function api<T = unknown>(
@@ -159,7 +172,12 @@ export async function api<T = unknown>(
 
   if (!res.ok) {
     const err = (data as { error?: { code?: string; message?: string } } | null)?.error;
-    throw new ApiClientError(res.status, err?.code ?? "error", err?.message ?? res.statusText);
+    throw new ApiClientError(
+      res.status,
+      err?.code ?? "error",
+      err?.message ?? res.statusText,
+      data,
+    );
   }
   return data as T;
 }
@@ -260,6 +278,7 @@ export async function uploadFileToR2(
       "Content-Type": file.type || "application/octet-stream",
       "x-filename": encodeURIComponent(file.name),
       "x-kind": kind,
+      ...(opts.agreementId ? { "x-agreement-id": opts.agreementId } : {}),
     },
     body: file,
   });
@@ -291,14 +310,34 @@ export function isSignedIn(): boolean {
   return typeof window !== "undefined" && !!getAccessToken();
 }
 
+/** Where "start a project" buttons go: the project wizard, or sign-in first (which then returns to the wizard). */
+export const NEW_PROJECT_PATH = "/projects/new";
+export const SIGN_IN_THEN_NEW_PROJECT = `/auth/signin?next=${encodeURIComponent(NEW_PROJECT_PATH)}`;
+
 /**
- * Fetch a short-lived signed link from R2 for a stored file and open it.
+ * Click handler for a `<Link to="/projects/new">`: signed-in users follow the link; everyone else goes to the sign-in
+ * page instead of the "Sign in to continue" screen.
+ */
+export function startProjectClick(e: { preventDefault: () => void }): void {
+  if (isSignedIn()) return;
+  e.preventDefault();
+  window.location.assign(SIGN_IN_THEN_NEW_PROJECT);
+}
+
+/** A same-site path from `?next=` to return to after signing in, or null. Rejects other sites (`//x`, `https:`). */
+export function safeNextPath(raw: string | null): string | null {
+  if (!raw || !raw.startsWith("/") || raw.startsWith("//") || raw.startsWith("/\\")) return null;
+  return raw;
+}
+
+/**
+ * Fetch a short-lived signed link from R2 and open it.
  * The tab is opened synchronously (inside the click) so popup blockers allow it.
  */
-export async function openAsset(assetId: string): Promise<void> {
+async function openSignedAsset(assetId: string, mode: "view" | "download"): Promise<void> {
   const tab = window.open("", "_blank");
   try {
-    const { url } = await api<{ url: string }>(`/files/${assetId}/download`);
+    const { url } = await api<{ url: string }>(`/files/${assetId}/${mode}`);
     if (tab) {
       tab.opener = null;
       tab.location.href = url;
@@ -311,20 +350,36 @@ export async function openAsset(assetId: string): Promise<void> {
   }
 }
 
-// ─── Clients (provider) ──────────────────────────────────────────────────────
+/** Download the file (the browser saves it). */
+export const openAsset = (assetId: string) => openSignedAsset(assetId, "download");
 
-export async function addClient(payload: AddClientPayload): Promise<{
-  clientUserId: string;
-  created: boolean;
-  emailed: boolean;
-  inviteUrl?: string | undefined;
-  message: string;
-}> {
-  return api("/clients", { method: "POST", body: JSON.stringify(payload) });
-}
+/** Open the file in a new tab; PDFs, images, audio and video are shown instead of downloaded. */
+export const viewAsset = (assetId: string) => openSignedAsset(assetId, "view");
 
-export async function listClients(): Promise<{ clients: unknown[] }> {
-  return api("/clients");
+// ─── User lookup (exact email only) ──────────────────────────────────────────
+
+/** What the server reveals about someone whose whole email was typed. Nothing more (no phone, no company). */
+export type LookedUpUser = {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  accountStatus: string;
+  isMe: boolean;
+  isMyClient: boolean;
+  isMyProvider: boolean;
+};
+
+/**
+ * Find a person by their whole email address. The server matches the email exactly (trimmed, any letter case) and
+ * never partially, so nobody can browse the user list. Sent as a POST so the address stays out of URLs and logs.
+ */
+export async function lookupUser(email: string): Promise<LookedUpUser | null> {
+  const res = await api<{ user: LookedUpUser | null }>("/users/lookup", {
+    method: "POST",
+    body: JSON.stringify({ email: email.trim() }),
+  });
+  return res.user ?? null;
 }
 
 export { API_BASE };

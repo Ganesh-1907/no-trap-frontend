@@ -1,14 +1,11 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
 User-agent: *
 Allow: /
+# Signed-in app screens and one-time links are private
+Disallow: /provider
+Disallow: /client
+Disallow: /agreement/
+Disallow: /agreements/
+Disallow: /auth/reset-password
+Disallow: /auth/forgot-password
+
+Sitemap: https://notrap.co/sitemap.xml
