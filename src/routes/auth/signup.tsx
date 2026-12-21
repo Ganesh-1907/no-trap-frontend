@@ -33,6 +33,7 @@ export const Route = createFileRoute("/auth/signup")({
       description:
         "Create a free NoTrap account to agree on scope, files and voice notes with your clients or providers.",
       path: "/auth/signup",
+      noindex: true,
     }),
   component: SignUpPage,
 });
@@ -308,7 +309,7 @@ function SignUpPage() {
 
           {/* Subtle footer */}
           <div className="text-center text-xs text-muted-foreground">
-            © {new Date().getFullYear()} NoTrap.co · Built for clear client & freelancer agreements.
+            © {new Date().getFullYear()} NoTrap · Built for clear client & freelancer agreements.
           </div>
         </div>
 
@@ -374,7 +375,7 @@ function SignUpPage() {
               <span className="font-bold text-provider">
                 Clear scope · Approved changes · Better relationships
               </span>
-              <span className="font-mono font-bold text-foreground">NoTrap.co</span>
+              <span className="font-mono font-bold text-foreground">NoTrap</span>
             </div>
           </div>
 

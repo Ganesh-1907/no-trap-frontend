@@ -146,7 +146,7 @@ export function SiteShell({
             fullWidth ? "" : "max-w-[1580px] 2xl:max-w-[1640px]"
           }`}
         >
-          <span className="font-display text-foreground">© 2026 NoTrap.co</span>
+          <span className="font-display text-foreground">© 2026 NoTrap</span>
           <FooterNav />
         </div>
       </footer>

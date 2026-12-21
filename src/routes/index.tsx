@@ -22,7 +22,7 @@ import {
   Zap,
   EyeOff,
 } from "lucide-react";
-import { pageHead } from "@/lib/seo";
+import { pageHead, siteJsonLd } from "@/lib/seo";
 import { NEW_PROJECT_PATH, SIGN_IN_THEN_NEW_PROJECT, isSignedIn } from "@/lib/api";
 
 export const Route = createFileRoute("/")({
@@ -32,6 +32,7 @@ export const Route = createFileRoute("/")({
       description:
         "NoTrap gives freelancers, agencies and their clients one shared record of scope, files and voice notes, with every change approved before work continues.",
       path: "/",
+      jsonLd: siteJsonLd(),
     }),
   component: Index,
 });
@@ -71,6 +72,9 @@ function Index() {
 
                 {/* Main Headline */}
                 <h1 className="mt-4 sm:mt-5 lg:mt-6 font-display font-black text-5xl sm:text-6xl lg:text-[60px] xl:text-[72px] 2xl:text-[80px] leading-[1.05] tracking-tight text-foreground">
+                  <span className="mb-2 block text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-muted-foreground">
+                    NoTrap
+                  </span>
                   Turn Ideas into
                   <br />
                   Agreements.
@@ -252,10 +256,10 @@ function Index() {
                 </div>
               </div>
 
-              {/* Access drawn: two parties, one private record, no routine NoTrap.co access */}
+              {/* Access drawn: two parties, one private record, no routine NoTrap access */}
               <figure
                 className="p-2 sm:p-4"
-                aria-label="Diagram: the provider and the client share one private record. NoTrap.co staff have no routine access to it."
+                aria-label="Diagram: the provider and the client share one private record. NoTrap staff have no routine access to it."
               >
                 <div className="flex items-center">
                   <div className="flex shrink-0 flex-col items-center gap-2">
@@ -297,7 +301,7 @@ function Index() {
                   </div>
                 </div>
 
-                {/* Broken connector: NoTrap.co is kept outside */}
+                {/* Broken connector: NoTrap is kept outside */}
                 <div className="mt-3 flex flex-col items-center" aria-hidden>
                   <span className="h-8 border-l-2 border-dashed border-primary/30" />
                 </div>
@@ -307,7 +311,7 @@ function Index() {
                   </span>
                   <span className="text-sm font-medium sm:text-base">
                     <strong className="font-display text-lg font-black sm:text-xl">
-                      NoTrap.co
+                      NoTrap
                     </strong>{" "}
                     staff have no routine access
                   </span>
@@ -331,7 +335,7 @@ function Index() {
       {/* Footer */}
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-sm">
-          <span className="font-display">© 2026 NoTrap.co</span>
+          <span className="font-display">© 2026 NoTrap</span>
           <FooterNav />
         </div>
       </footer>

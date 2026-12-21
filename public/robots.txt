@@ -8,4 +8,4 @@ Disallow: /agreements/
 Disallow: /auth/reset-password
 Disallow: /auth/forgot-password
 
-Sitemap: https://notrap.co/sitemap.xml
+Sitemap: https://notrap.in/sitemap.xml

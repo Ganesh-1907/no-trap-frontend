@@ -174,7 +174,7 @@ function ForgotPasswordPage() {
 
           {/* Subtle footer */}
           <div className="text-center text-xs text-muted-foreground">
-            © {new Date().getFullYear()} NoTrap.co · Protecting projects from scope creep.
+            © {new Date().getFullYear()} NoTrap · Protecting projects from scope creep.
           </div>
         </div>
 
@@ -185,7 +185,7 @@ function ForgotPasswordPage() {
             <span className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-white/80 px-4 py-1.5 text-xs font-black uppercase tracking-wider text-foreground shadow-sm backdrop-blur">
               <Sparkles className="h-4 w-4 text-provider" /> Account Security
             </span>
-            <span className="text-xs font-bold text-muted-foreground">NoTrap.co</span>
+            <span className="text-xs font-bold text-muted-foreground">NoTrap</span>
           </div>
 
           {/* Central Graphic */}
@@ -217,7 +217,7 @@ function ForgotPasswordPage() {
             </p>
             <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
               <span className="font-bold text-provider">Safe agreements · Zero confusion</span>
-              <span className="font-mono font-bold text-foreground">NoTrap.co</span>
+              <span className="font-mono font-bold text-foreground">NoTrap</span>
             </div>
           </div>
 

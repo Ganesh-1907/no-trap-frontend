@@ -22,6 +22,7 @@ export const Route = createFileRoute("/auth/signin")({
       title: "Sign in — NoTrap",
       description: "Sign in to NoTrap to review, approve and sign your agreements.",
       path: "/auth/signin",
+      noindex: true,
     }),
   component: SignInPage,
 });
@@ -218,7 +219,7 @@ function SignInPage() {
 
           {/* Subtle footer */}
           <div className="text-center text-xs text-muted-foreground">
-            © {new Date().getFullYear()} NoTrap.co · Protecting projects from scope creep.
+            © {new Date().getFullYear()} NoTrap · Protecting projects from scope creep.
           </div>
         </div>
 
@@ -229,7 +230,7 @@ function SignInPage() {
             <span className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-white/80 px-4 py-1.5 text-xs font-black uppercase tracking-wider text-foreground shadow-sm backdrop-blur">
               <Sparkles className="h-4 w-4 text-client" /> Welcome back to clarity
             </span>
-            <span className="text-xs font-bold text-muted-foreground">NoTrap.co</span>
+            <span className="text-xs font-bold text-muted-foreground">NoTrap</span>
           </div>
 
           {/* Central Hero Graphic Showcase */}
@@ -284,7 +285,7 @@ function SignInPage() {
               <span className="font-bold text-provider">
                 Clear scope · Approved changes · Better relationships
               </span>
-              <span className="font-mono font-bold text-foreground">NoTrap.co</span>
+              <span className="font-mono font-bold text-foreground">NoTrap</span>
             </div>
           </div>
 

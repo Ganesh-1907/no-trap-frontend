@@ -1,6 +1,6 @@
 /** Single source of truth for the public site identity and per-page SEO tags. */
 export const SITE = {
-  url: "https://notrap.co",
+  url: "https://notrap.in",
   name: "NoTrap",
   tagline: "Shared agreements for providers and clients",
   description:
@@ -9,6 +9,31 @@ export const SITE = {
   emails: { hello: "hello@notrap.co", support: "support@notrap.co", privacy: "privacy@notrap.co", legal: "legal@notrap.co" },
   updated: "20 October 2026",
 } as const;
+
+/** Organization + WebSite structured data for the home page, so search engines know the brand name and site. */
+export function siteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE.url}/#organization`,
+        name: SITE.name,
+        url: SITE.url,
+        logo: `${SITE.url}/logo.png`,
+        description: SITE.description,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE.url}/#website`,
+        name: SITE.name,
+        url: SITE.url,
+        description: SITE.description,
+        publisher: { "@id": `${SITE.url}/#organization` },
+      },
+    ],
+  };
+}
 
 type PageSeo = {
   title: string;
