@@ -47,7 +47,7 @@ function Privacy() {
           "To run the service: create your account, store agreements and files, and show each party the same record.",
           "To email you the one-time codes and agreement updates you need to take part.",
           "To keep the service secure, prevent fraud and fix problems.",
-          "To improve NoTrap, using anonymous usage statistics only if you accept analytics cookies.",
+          "To improve NoTrap, using usage statistics only if you accept analytics cookies.",
         ]}
       />
       <P>
@@ -75,7 +75,7 @@ function Privacy() {
           "Cloud hosting and a managed database to run the application.",
           "Cloudflare R2 to store uploaded files and voice recordings.",
           "An email delivery provider to send verification codes and notifications.",
-          "If you accept analytics: a privacy-friendly analytics provider that does not use advertising identifiers.",
+          "If you accept analytics: Google Analytics, loaded through Google Tag Manager, and Plausible, to measure how the site is used.",
         ]}
       />
       <P>
@@ -86,7 +86,9 @@ function Privacy() {
       <P>
         NoTrap uses your browser's local storage to keep you signed in and to remember your
         last-used view. These are essential and do not need consent. Analytics runs only if you
-        choose &quot;Accept analytics&quot; in the cookie banner, and you can change your choice any
+        choose &quot;Accept analytics&quot; in the cookie banner. Google Analytics then sets cookies
+        whose names start with &quot;_ga&quot; and receives details such as the pages you visit,
+        your device type and your approximate location. You can change your choice any
         time with &quot;Cookie settings&quot; in the footer.
       </P>
 

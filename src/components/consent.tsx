@@ -1,12 +1,15 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 
 const KEY = "notrap_consent";
 type Choice = "accepted" | "declined";
 
 /** Plausible: cookieless, no personal data. Only ever loaded in production builds, and only after the visitor accepts. */
-const ANALYTICS_DOMAIN = (import.meta.env["VITE_ANALYTICS_DOMAIN"] as string | undefined) ?? "notrap.co";
-const ANALYTICS_SRC = (import.meta.env["VITE_ANALYTICS_SRC"] as string | undefined) ?? "https://plausible.io/js/script.js";
+const ANALYTICS_DOMAIN =
+  (import.meta.env["VITE_ANALYTICS_DOMAIN"] as string | undefined) ?? "notrap.co";
+const ANALYTICS_SRC =
+  (import.meta.env["VITE_ANALYTICS_SRC"] as string | undefined) ??
+  "https://plausible.io/js/script.js";
 
 function read(): Choice | null {
   try {
@@ -27,10 +30,48 @@ function loadAnalytics() {
   document.head.appendChild(s);
 }
 
+/** Google Tag Manager. Same rules as above: production builds only, and only after the visitor accepts. */
+const GTM_ID = "GTM-KJNVS28Q";
+const gtmScript = () => document.querySelector("script[data-notrap-gtm]");
+
+/** Tags report the full page URL, so stay off password-reset and invitation links. */
+const hasPrivateQuery = (search: string) => {
+  const q = new URLSearchParams(search);
+  return q.has("token") || q.has("email");
+};
+
+function loadGtm() {
+  if (!import.meta.env.PROD || gtmScript()) return;
+  const w = window as typeof window & { dataLayer?: unknown[] };
+  w.dataLayer = w.dataLayer ?? [];
+  w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+  s.dataset["notrapGtm"] = "1";
+  document.head.appendChild(s);
+}
+
+/** Consent withdrawn: drop Google Analytics cookies. A loaded tag can't be unloaded, so the caller reloads. */
+function clearGaCookies() {
+  const domain = window.location.hostname.replace(/^www\./, "");
+  for (const c of document.cookie.split("; ")) {
+    const name = c.split("=")[0] ?? "";
+    if (!name.startsWith("_ga")) continue;
+    document.cookie = `${name}=; path=/; max-age=0`;
+    document.cookie = `${name}=; path=/; max-age=0; domain=.${domain}`;
+  }
+}
+
 /** Cookie notice + consent-gated analytics. "Cookie settings" in the footer reopens it. */
 export function ConsentManager() {
   const [open, setOpen] = useState(false);
   const [choice, setChoice] = useState<Choice | null>(null);
+  const search = useRouterState({ select: (s) => s.location.searchStr });
+
+  useEffect(() => {
+    if (choice === "accepted" && !hasPrivateQuery(search)) loadGtm();
+  }, [choice, search]);
 
   useEffect(() => {
     const saved = read();
@@ -51,6 +92,10 @@ export function ConsentManager() {
     setChoice(c);
     setOpen(false);
     if (c === "accepted") loadAnalytics();
+    else {
+      clearGaCookies();
+      if (gtmScript()) window.location.reload();
+    }
   }, []);
 
   if (!open) return null;
@@ -63,7 +108,9 @@ export function ConsentManager() {
     >
       <h2 className="font-display text-lg text-foreground">Cookies and privacy</h2>
       <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-        NoTrap uses essential storage to keep you signed in. With your permission we also use privacy-friendly analytics to see which pages help people. No advertising, no selling data.{" "}
+        NoTrap uses essential storage to keep you signed in. With your permission we also use
+        analytics cookies, including Google Analytics, to see which pages help people. No
+        advertising, no selling data.{" "}
         <Link to="/privacy" className="font-semibold text-foreground underline underline-offset-2">
           Read the privacy policy
         </Link>
