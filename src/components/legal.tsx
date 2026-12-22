@@ -34,3 +34,8 @@ export const Mail = ({ to }: { to: string }) => (
     {to}
   </a>
 );
+export const Phone = () => (
+  <a href={`tel:${SITE.phone.tel}`} className="font-semibold text-provider underline underline-offset-2">
+    {SITE.phone.display}
+  </a>
+);

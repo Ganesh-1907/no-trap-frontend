@@ -102,7 +102,7 @@ function Privacy() {
       <P>
         You can ask us to access, correct, export or erase your personal data, to restrict or object
         to how we use it, and to withdraw consent at any time. Email{" "}
-        <Mail to={SITE.emails.privacy} /> and we will respond within 30 days. You can also complain
+        <Mail to={SITE.email} /> and we will respond within 30 days. You can also complain
         to your local data-protection authority.
       </P>
 

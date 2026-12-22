@@ -91,7 +91,7 @@ function Faq() {
         <Link to="/contact" className="font-semibold text-provider underline underline-offset-2">
           Contact us
         </Link>{" "}
-        at {SITE.emails.support}.
+        at {SITE.email}.
       </p>
     </LegalPage>
   );

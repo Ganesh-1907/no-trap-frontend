@@ -28,6 +28,18 @@ describe("Content pages", () => {
     }
   });
 
+  it("shows the contact email and mobile number as links", async () => {
+    await renderAt("/contact");
+    expect(await screen.findByRole("link", { name: "notrap.in@gmail.com" })).toHaveAttribute(
+      "href",
+      "mailto:notrap.in@gmail.com",
+    );
+    expect(screen.getByRole("link", { name: "+91 93987 76311" })).toHaveAttribute(
+      "href",
+      "tel:+919398776311",
+    );
+  });
+
   it("lists every FAQ question as an expandable item", async () => {
     await renderAt("/faq");
     await screen.findByRole("heading", { level: 1 });

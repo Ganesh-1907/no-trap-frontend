@@ -73,7 +73,7 @@ function Terms() {
 
       <H2>Contact and changes</H2>
       <P>
-        Questions about these terms: <Mail to={SITE.emails.legal} />. If we change these terms in a material way we will tell you by email before they apply. Our <Link to="/privacy" className="font-semibold text-provider underline underline-offset-2">privacy policy</Link> explains how we handle your data.
+        Questions about these terms: <Mail to={SITE.email} />. If we change these terms in a material way we will tell you by email before they apply. Our <Link to="/privacy" className="font-semibold text-provider underline underline-offset-2">privacy policy</Link> explains how we handle your data.
       </P>
     </LegalPage>
   );

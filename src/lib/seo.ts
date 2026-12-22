@@ -6,7 +6,8 @@ export const SITE = {
   description:
     "NoTrap gives freelancers, agencies and their clients one shared record of scope, files and voice notes, with every change approved before work continues.",
   ogImage: "/og-image.png",
-  emails: { hello: "hello@notrap.co", support: "support@notrap.co", privacy: "privacy@notrap.co", legal: "legal@notrap.co" },
+  email: "notrap.in@gmail.com",
+  phone: { display: "+91 93987 76311", tel: "+919398776311" },
   updated: "20 October 2026",
 } as const;
 
