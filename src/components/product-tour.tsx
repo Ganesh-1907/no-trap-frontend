@@ -724,7 +724,7 @@ export function ProductTour() {
                 <span
                   className={`${demoText} ml-2 truncate rounded bg-app-surface px-2 py-0.5 font-mono ${demoMuted}`}
                 >
-                  notrap.co{path}
+                  notrap.in{path}
                 </span>
                 <span
                   className={`${demoText} ml-auto rounded-full bg-app-accent-soft px-2 py-0.5 font-semibold text-app-accent-ink`}
