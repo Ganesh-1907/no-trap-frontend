@@ -75,7 +75,7 @@ function Privacy() {
           "Cloud hosting and a managed database to run the application.",
           "Cloudflare R2 to store uploaded files and voice recordings.",
           "An email delivery provider to send verification codes and notifications.",
-          "If you accept analytics: Google Analytics, loaded through Google Tag Manager, and Plausible, to measure how the site is used.",
+          "If you accept analytics: Google Analytics, loaded through Google Tag Manager, to measure how the site is used.",
         ]}
       />
       <P>

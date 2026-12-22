@@ -4,13 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 const KEY = "notrap_consent";
 type Choice = "accepted" | "declined";
 
-/** Plausible: cookieless, no personal data. Only ever loaded in production builds, and only after the visitor accepts. */
-const ANALYTICS_DOMAIN =
-  (import.meta.env["VITE_ANALYTICS_DOMAIN"] as string | undefined) ?? "notrap.co";
-const ANALYTICS_SRC =
-  (import.meta.env["VITE_ANALYTICS_SRC"] as string | undefined) ??
-  "https://plausible.io/js/script.js";
-
 function read(): Choice | null {
   try {
     const v = localStorage.getItem(KEY);
@@ -20,17 +13,7 @@ function read(): Choice | null {
   }
 }
 
-function loadAnalytics() {
-  if (!import.meta.env.PROD || document.querySelector("script[data-notrap-analytics]")) return;
-  const s = document.createElement("script");
-  s.defer = true;
-  s.src = ANALYTICS_SRC;
-  s.dataset["domain"] = ANALYTICS_DOMAIN;
-  s.dataset["notrapAnalytics"] = "1";
-  document.head.appendChild(s);
-}
-
-/** Google Tag Manager. Same rules as above: production builds only, and only after the visitor accepts. */
+/** Google Tag Manager. Loaded in production builds only, and only after the visitor accepts. */
 const GTM_ID = "GTM-KJNVS28Q";
 const gtmScript = () => document.querySelector("script[data-notrap-gtm]");
 
@@ -77,7 +60,6 @@ export function ConsentManager() {
     const saved = read();
     setChoice(saved);
     setOpen(saved === null);
-    if (saved === "accepted") loadAnalytics();
     const reopen = () => setOpen(true);
     window.addEventListener("notrap:cookie-settings", reopen);
     return () => window.removeEventListener("notrap:cookie-settings", reopen);
@@ -91,8 +73,7 @@ export function ConsentManager() {
     }
     setChoice(c);
     setOpen(false);
-    if (c === "accepted") loadAnalytics();
-    else {
+    if (c === "declined") {
       clearGaCookies();
       if (gtmScript()) window.location.reload();
     }
